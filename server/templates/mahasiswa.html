@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Data Mahasiswa{% endblock %}
+{% block content %}
+
+<p class="page-title">👥 Data Mahasiswa</p>
+<p class="page-subtitle">Kelola daftar mahasiswa yang terdaftar di sistem</p>
+
+<!-- Form tambah -->
+<div class="card mb-4">
+  <div class="card-header bg-teal">➕ Tambah Mahasiswa</div>
+  <div class="card-body p-4">
+    <form method="POST" class="row g-3 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label fw-semibold">NIM</label>
+        <input type="text" name="nim" class="form-control" placeholder="Contoh: 2021001" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">Nama Lengkap</label>
+        <input type="text" name="nama" class="form-control" placeholder="Nama mahasiswa" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label fw-semibold">Kelas</label>
+        <input type="text" name="kelas" class="form-control" placeholder="TI-3A">
+      </div>
+      <div class="col-md-3">
+        <button type="submit" class="btn btn-teal w-100">➕ Tambah Mahasiswa</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Tabel mahasiswa -->
+<div class="card">
+  <div class="card-header bg-teal">📋 Daftar Mahasiswa ({{ mahasiswa|length }} orang)</div>
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th class="ps-4">No</th>
+          <th>NIM</th>
+          <th>Nama</th>
+          <th>Kelas</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in mahasiswa %}
+        <tr>
+          <td class="ps-4 text-muted">{{ loop.index }}</td>
+          <td><code>{{ m.nim }}</code></td>
+          <td class="fw-semibold">{{ m.nama }}</td>
+          <td><span class="badge rounded-pill" style="background:#e0f2f1;color:#00695C;">{{ m.kelas }}</span></td>
+          <td>
+            <a href="/mahasiswa/hapus/{{ m.nim }}"
+               onclick="return confirm('Hapus {{ m.nama }}?')"
+               class="btn btn-sm btn-outline-danger">🗑 Hapus</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted py-4">Belum ada data mahasiswa</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

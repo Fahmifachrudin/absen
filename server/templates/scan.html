@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Scan Absensi{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-3">
+  <div class="col-md-5">
+    <div class="card shadow">
+      <div class="card-header bg-teal text-center py-3">
+        <h5 class="mb-0 text-white">📝 Absensi: {{ sesi.mata_kuliah }}</h5>
+        <small class="text-white-50">{{ sesi.tanggal }} | QR berlaku sampai {{ sesi.expired_at.strftime('%H:%M') }} WIB</small>
+      </div>
+      <div class="card-body p-4">
+        {% if error %}
+        <div class="alert alert-danger rounded-3">{{ error }}</div>
+        {% endif %}
+        <p class="text-muted text-center mb-3">Masukkan NIM kamu untuk mencatat kehadiran</p>
+        <form method="POST">
+          <div class="mb-4">
+            <input type="text" name="nim" class="form-control form-control-lg text-center"
+                   placeholder="Contoh: 2021001" required autofocus
+                   style="font-size:1.4rem; letter-spacing:2px;">
+          </div>
+          <button type="submit" class="btn btn-teal btn-lg w-100">✅ Catat Kehadiran Saya</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

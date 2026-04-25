@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Absensi Berhasil{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+  <div class="col-md-5">
+    <div class="card shadow text-center" style="border-top: 5px solid #009688;">
+      <div class="card-body p-5">
+        <div style="font-size:5rem">✅</div>
+        <h3 class="fw-bold mt-3" style="color:#009688;">Absensi Berhasil!</h3>
+        <hr>
+        <div class="row text-start mt-3">
+          <div class="col-5 text-muted fw-semibold">Nama</div>
+          <div class="col-7 fw-bold">{{ nama }}</div>
+          <div class="col-5 text-muted fw-semibold mt-2">Kelas</div>
+          <div class="col-7 mt-2">{{ kelas }}</div>
+          <div class="col-5 text-muted fw-semibold mt-2">Mata Kuliah</div>
+          <div class="col-7 mt-2">{{ matkul }}</div>
+          <div class="col-5 text-muted fw-semibold mt-2">Status</div>
+          <div class="col-7 mt-2">
+            <span class="badge rounded-pill px-3 py-2"
+              style="background:{% if status == 'Hadir' %}#009688{% else %}#F9A825{% endif %}; font-size:0.9rem;">
+              {{ status }}
+            </span>
+          </div>
+        </div>
+        <p class="text-muted mt-4 small">Kehadiranmu sudah tercatat. Silakan masuk ke ruang kelas 🎓</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

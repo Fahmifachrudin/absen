@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Detail Sesi{% endblock %}
+{% block content %}
+
+<p class="page-title">🎯 Sesi: {{ sesi.mata_kuliah }}</p>
+<p class="page-subtitle">{{ sesi.tanggal }} | Mulai: {{ sesi.jam_mulai }} | QR berlaku s/d {{ sesi.expired_at }}</p>
+
+<div class="row g-4">
+  <!-- QR Code -->
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-header bg-teal">📱 QR Code Absensi</div>
+      <div class="card-body p-4">
+        <div class="qr-box">
+          <img src="/static/qr/{{ token }}.png" alt="QR Code" class="img-fluid">
+          <p class="mt-3 mb-0 text-muted small">Tampilkan QR ini di proyektor.<br>Mahasiswa scan pakai HP.</p>
+        </div>
+        <div class="mt-3 p-2 rounded" style="background:#f5f5f5; word-break:break-all; font-size:0.75rem; color:#888;">
+          Link: /scan/{{ token }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daftar hadir -->
+  <div class="col-md-8">
+    <div class="card h-100">
+      <div class="card-header bg-teal">✅ Daftar Hadir ({{ hadir|length }} mahasiswa)</div>
+      <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th class="ps-4">No</th>
+              <th>NIM</th>
+              <th>Nama</th>
+              <th>Kelas</th>
+              <th>Waktu Scan</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for h in hadir %}
+            <tr>
+              <td class="ps-4">{{ loop.index }}</td>
+              <td><code>{{ h.nim }}</code></td>
+              <td class="fw-semibold">{{ h.nama }}</td>
+              <td>{{ h.kelas }}</td>
+              <td class="text-muted small">{{ h.waktu_scan.strftime('%H:%M:%S') }}</td>
+              <td>
+                <span class="badge rounded-pill"
+                  style="background:{% if h.status == 'Hadir' %}#009688{% else %}#F9A825{% endif %};">
+                  {{ h.status }}
+                </span>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-center text-muted py-4">Belum ada yang absen</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Auto refresh setiap 10 detik supaya daftar hadir update otomatis
+  setTimeout(() => location.reload(), 10000);
+</script>
+{% endblock %}

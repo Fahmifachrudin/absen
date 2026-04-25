@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D-ABSEN - {% block title %}{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --teal: #009688;
+            --teal-dark: #00796B;
+            --teal-light: #e0f2f1;
+        }
+        body { background-color: #f5f7fa; font-family: 'Segoe UI', sans-serif; }
+
+        /* Navbar */
+        .navbar-custom {
+            background: linear-gradient(135deg, #009688, #00796B);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            padding: 12px 24px;
+        }
+        .navbar-custom .navbar-brand { color:white!important; font-size:1.4rem; font-weight:700; }
+        .navbar-custom .nav-user { color:rgba(255,255,255,0.9); font-size:0.9rem; }
+
+        /* Buttons */
+        .btn-teal { background-color:var(--teal); color:white; border:none; border-radius:8px; padding:8px 20px; font-weight:500; transition:all 0.2s; }
+        .btn-teal:hover { background-color:var(--teal-dark); color:white; transform:translateY(-1px); box-shadow:0 4px 12px rgba(0,150,136,0.3); }
+        .btn-outline-teal { border:2px solid var(--teal); color:var(--teal); border-radius:8px; padding:6px 16px; font-weight:500; background:transparent; transition:all 0.2s; }
+        .btn-outline-teal:hover { background-color:var(--teal); color:white; }
+
+        /* Cards */
+        .card { border:none; border-radius:14px; box-shadow:0 2px 16px rgba(0,0,0,0.08); overflow:hidden; }
+        .card-header { padding:14px 20px; font-weight:600; }
+        .card-header.bg-teal { background: linear-gradient(135deg,#009688,#00796B)!important; color:white; }
+
+        /* Table */
+        .table thead th { background-color:var(--teal-light); color:#00695C; font-weight:600; border:none; }
+        .table tbody tr:hover { background-color:#f0faf9; }
+
+        /* Form */
+        .form-control:focus, .form-select:focus { border-color:var(--teal); box-shadow:0 0 0 0.2rem rgba(0,150,136,0.2); }
+
+        /* Page title */
+        .page-title { font-size:1.6rem; font-weight:700; color:#263238; margin-bottom:4px; }
+        .page-subtitle { color:#78909C; font-size:0.9rem; margin-bottom:24px; }
+
+        /* Stat cards */
+        .stat-card { border-radius:14px; padding:20px; color:white; box-shadow:0 4px 15px rgba(0,0,0,0.1); }
+        .stat-card .stat-number { font-size:2.2rem; font-weight:700; }
+        .stat-card .stat-label { font-size:0.85rem; opacity:0.85; }
+
+        /* QR Box */
+        .qr-box { background:white; border:3px dashed var(--teal); border-radius:16px; padding:24px; text-align:center; }
+        .qr-box img { max-width:220px; border-radius:8px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-custom d-flex justify-content-between">
+    <span class="navbar-brand">🎓 D-ABSEN</span>
+    {% if session.user %}
+    <div class="d-flex align-items-center gap-2">
+        <span class="nav-user">👤 {{ session.user.nama }}</span>
+        <a href="/dashboard"   class="btn btn-sm btn-outline-light">🏠 Dashboard</a>
+        <a href="/rekap"       class="btn btn-sm btn-outline-light">📋 Rekap</a>
+        <a href="/mahasiswa"   class="btn btn-sm btn-outline-light">👥 Mahasiswa</a>
+        <a href="/logout"      class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:white;">Logout</a>
+    </div>
+    {% endif %}
+</nav>
+<div class="container-fluid px-4 py-4">
+    {% block content %}{% endblock %}
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-4">
+    <div class="card shadow">
+      <div class="card-header bg-teal text-center py-3">
+        <h4 class="mb-0 text-white">🎓 D-ABSEN</h4>
+        <small class="text-white-50">Distributed Attendance System</small>
+      </div>
+      <div class="card-body p-4">
+        {% if error %}
+        <div class="alert alert-danger rounded-3">{{ error }}</div>
+        {% endif %}
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Username</label>
+            <input type="text" name="username" class="form-control" placeholder="Masukkan username" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Password</label>
+            <input type="password" name="password" class="form-control" placeholder="Masukkan password" required>
+          </div>
+          <button type="submit" class="btn btn-teal w-100 py-2">Masuk →</button>
+        </form>
+        <hr>
+        <p class="text-muted text-center small mb-0">Default: <code>admin / admin123</code> atau <code>dosen1 / dosen123</code></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
